@@ -1,7 +1,7 @@
 # drupal-site
 
 ![Drupal](https://img.shields.io/badge/Drupal-11-0678BE?logo=drupal&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
 ![Apache](https://img.shields.io/badge/Apache-2.4-D22128?logo=apache&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-11-003545?logo=mariadb&logoColor=white)
 ![Nginx Proxy Manager](https://img.shields.io/badge/Nginx%20Proxy%20Manager-2-F15833?logo=nginxproxymanager&logoColor=white)
@@ -266,7 +266,7 @@ docker compose down                                            # stop (add -v to
 
 ## Layout
 
-- `Dockerfile` / `docker/entrypoint.sh` — PHP 8.3 + Apache image, runs Composer
+- `Dockerfile` / `docker/entrypoint.sh` — PHP 8.5 + Apache image, runs Composer
   install and waits for the DB on container start
 - `docker-compose.yml` — `web` (app), `db` (MariaDB), and `npm` (Nginx Proxy
   Manager) services

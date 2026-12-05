@@ -1,4 +1,4 @@
-FROM php:8.3-apache
+FROM php:8.5-apache
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libzip-dev \
         libpq-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" gd exif pdo_mysql opcache zip \
+    && docker-php-ext-install -j"$(nproc)" gd exif pdo_mysql zip \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
