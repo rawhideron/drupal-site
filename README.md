@@ -177,13 +177,17 @@ Each run, inside the `web` container:
    this rewrites `composer.lock`)
 2. `drush updatedb -y` (pending database updates for every site)
 3. `drush cache:rebuild`
+4. If `composer.lock` changed, commit that file alone and push it to the
+   current branch, so GitHub (and Dependabot) see what the site runs. Other
+   uncommitted changes are left alone.
 
 If the `web` container isn't running, the script logs that and exits without
 doing anything. On failure it prints `!!!!! SECURITY UPDATE FAILED … !!!!!`.
 Output goes to `security-update.log` (gitignored). Check it with
-`tail security-update.log`, and review any change to `composer.lock` before
-committing it. To install the job on a new machine, add the line above with
-`crontab -e`, adjusting the path.
+`tail security-update.log`. Pushing uses the host user's SSH key, so it must
+work without a passphrase prompt. A failed push (say, `main` on GitHub moved
+ahead) prints the failure line; pull and push by hand. To install the job
+on a new machine, add the line above with `crontab -e`, adjusting the path.
 
 ## Importing photos from the USB drive
 
